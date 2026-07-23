@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Theme tokens. Dark is the default (night-sky). Light is a warm parchment.
+ * All colours are HSL channels so Tailwind's <alpha-value> works.
+ */
+@layer base {
+  :root {
+    --background: 248 60% 4%;
+    --foreground: 40 30% 92%;
+    --card: 248 44% 8%;
+    --card-foreground: 40 30% 92%;
+    --popover: 248 46% 7%;
+    --popover-foreground: 40 30% 92%;
+    --primary: 41 68% 55%;
+    --primary-foreground: 248 60% 6%;
+    --secondary: 250 30% 16%;
+    --secondary-foreground: 40 30% 92%;
+    --muted: 250 24% 14%;
+    --muted-foreground: 44 14% 66%;
+    --accent: 268 40% 22%;
+    --accent-foreground: 40 40% 94%;
+    --destructive: 0 62% 46%;
+    --destructive-foreground: 40 30% 96%;
+    --border: 250 24% 18%;
+    --input: 250 24% 20%;
+    --ring: 41 68% 55%;
+    --gold: 41 72% 58%;
+    --radius: 0.85rem;
+  }
+
+  .light {
+    --background: 40 44% 96%;
+    --foreground: 250 40% 12%;
+    --card: 40 50% 99%;
+    --card-foreground: 250 40% 12%;
+    --popover: 40 50% 99%;
+    --popover-foreground: 250 40% 12%;
+    --primary: 35 78% 44%;
+    --primary-foreground: 40 50% 98%;
+    --secondary: 40 30% 90%;
+    --secondary-foreground: 250 40% 14%;
+    --muted: 40 26% 88%;
+    --muted-foreground: 250 12% 40%;
+    --accent: 268 40% 90%;
+    --accent-foreground: 250 40% 16%;
+    --destructive: 0 64% 44%;
+    --destructive-foreground: 40 50% 98%;
+    --border: 40 20% 82%;
+    --input: 40 20% 80%;
+    --ring: 35 78% 44%;
+    --gold: 36 74% 46%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: 'ss01', 'cv01';
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+}
+
+/* Night-sky star field for the dark theme — pure CSS, no assets. */
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 700px at 78% -10%, hsl(268 60% 16% / 0.55), transparent 60%),
+    radial-gradient(900px 600px at 12% 8%, hsl(220 60% 14% / 0.5), transparent 55%),
+    radial-gradient(700px 700px at 50% 120%, hsl(41 60% 22% / 0.22), transparent 60%);
+}
+
+.starfield::before,
+.starfield::after {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%, hsl(40 40% 92% / 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 60% 70%, hsl(40 40% 92% / 0.8), transparent),
+    radial-gradient(1px 1px at 80% 20%, hsl(40 40% 92% / 0.7), transparent),
+    radial-gradient(1px 1px at 40% 80%, hsl(40 40% 92% / 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 90% 55%, hsl(41 70% 70% / 0.8), transparent),
+    radial-gradient(1px 1px at 33% 50%, hsl(40 40% 92% / 0.6), transparent),
+    radial-gradient(1px 1px at 10% 65%, hsl(40 40% 92% / 0.5), transparent);
+  background-size: 380px 380px;
+  animation: drift 180s linear infinite;
+  opacity: 0.5;
+}
+.starfield::after {
+  background-size: 260px 260px;
+  animation-duration: 120s;
+  animation-direction: reverse;
+  opacity: 0.35;
+}
+.light .starfield {
+  background:
+    radial-gradient(1000px 600px at 80% -10%, hsl(41 60% 82% / 0.5), transparent 60%),
+    radial-gradient(800px 500px at 10% 6%, hsl(268 40% 88% / 0.4), transparent 55%);
+}
+.light .starfield::before,
+.light .starfield::after {
+  display: none;
+}
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-380px, -380px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starfield::before,
+  .starfield::after { animation: none; }
+}
+
+/* A quiet radial mandala accent usable behind hero art. */
+.mandala {
+  background-image:
+    repeating-conic-gradient(from 0deg, hsl(var(--gold) / 0.08) 0deg 6deg, transparent 6deg 12deg);
+  -webkit-mask-image: radial-gradient(circle, black 38%, transparent 70%);
+  mask-image: radial-gradient(circle, black 38%, transparent 70%);
+}
+
+.text-gold { color: hsl(var(--gold)); }
+
+@media print {
+  .no-print { display: none !important; }
+  .starfield { display: none; }
+  body { background: white; color: black; }
+}

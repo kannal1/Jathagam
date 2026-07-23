@@ -1,0 +1,19 @@
+{
+  "name": "jothidam",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tamil Astrology (Jothidam) platform — real astronomical calculations, traditional Tamil astrology methods",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "dev:api": "npm run dev --workspace=@jothidam/api",
+    "dev:web": "npm run dev --workspace=@jothidam/web"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

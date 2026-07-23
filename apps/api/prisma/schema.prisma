@@ -1,0 +1,62 @@
+// Jothidam persistence layer. PostgreSQL in production (docker-compose
+// provides one); the API degrades to an in-memory store when DATABASE_URL
+// is not configured, so the calculation features never depend on the DB.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String    @id @default(cuid())
+  email     String?   @unique
+  name      String?
+  createdAt DateTime  @default(now())
+  profiles  Profile[]
+}
+
+/// A saved birth chart (person) with denormalised search keys.
+model Profile {
+  id         String   @id @default(cuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id])
+  name       String
+  gender     String?
+  year       Int
+  month      Int
+  day        Int
+  hour       Int
+  minute     Int
+  placeName  String
+  latitude   Float
+  longitude  Float
+  timezone   String
+  // Search keys computed by the engine at save time.
+  nakshatra  Int
+  rasi       Int
+  lagna      Int
+  favourite  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  charts     ChartCache[]
+
+  @@index([nakshatra])
+  @@index([rasi])
+  @@index([name])
+  @@index([year, month, day])
+}
+
+/// Cached computed artefacts (full horoscope JSON, predictions) per profile.
+model ChartCache {
+  id        String   @id @default(cuid())
+  profileId String
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  kind      String   // 'horoscope' | 'predictions' | 'timeline'
+  payload   Json
+  createdAt DateTime @default(now())
+
+  @@unique([profileId, kind])
+}
