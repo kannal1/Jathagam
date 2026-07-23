@@ -17,6 +17,7 @@ export * from './modules/houses-data.js';
 export * from './modules/maraka-badhaka.js';
 export * from './modules/samyoga.js';
 export * from './modules/nakshatra-parivartana.js';
+export * from './geo/cities.js';
 export * from './modules/vargas.js';
 export * from './modules/dasa.js';
 export * from './modules/yogas.js';

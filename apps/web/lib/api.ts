@@ -3,8 +3,12 @@
  * All responses are shape-checked at this boundary before use.
  */
 
-export const API_BASE_URL: string =
-  process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
+/**
+ * API base URL. Defaults to '' (same-origin) so the app talks to its own
+ * Next.js Route Handlers under /api — this is what makes a single-app Vercel
+ * deployment work. Set NEXT_PUBLIC_API_URL only to point at a separate backend.
+ */
+export const API_BASE_URL: string = process.env.NEXT_PUBLIC_API_URL ?? '';
 
 export interface GeocodeResult {
   name: string;

@@ -6,13 +6,12 @@ import { Router, type Request, type Response } from 'express';
 import { z } from 'zod';
 import {
   computeFullHoroscope, computePorutham, findMuhurthams, panchangamFor,
-  resolveTimezone, NAKSHATRAS, RASIS,
+  resolveTimezone, searchCities, NAKSHATRAS, RASIS,
 } from '@jothidam/astro-engine';
 import type { MuhurthamActivity } from '@jothidam/astro-engine';
 import {
   answerQuestion, dateWiseTimeline, lifeTimeline, marriageProfile, periodicForecast, predictAll,
 } from '@jothidam/prediction-engine';
-import { searchCities } from './data/cities.js';
 import type { Cache } from './lib/cache.js';
 import type { ProfileStore } from './lib/store.js';
 

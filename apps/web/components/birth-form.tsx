@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Loader2, MapPin, Sparkles } from 'lucide-react';
-import { useLanguage } from '@/lib/i18n';
+import { useLanguage, type DictKey } from '@/lib/i18n';
 import { geocode, type GeocodeResult } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -143,7 +143,7 @@ export function BirthForm() {
             </Select>
             <Select value={month} onChange={(e) => setMonth(Number(e.target.value))} aria-label={t('form.month')}>
               {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
-                <option key={m} value={m}>{t(`month.${m}` as `month.${number}`)}</option>
+                <option key={m} value={m}>{t(`month.${m}` as DictKey)}</option>
               ))}
             </Select>
             <Select value={year} onChange={(e) => setYear(Number(e.target.value))} aria-label={t('form.year')}>

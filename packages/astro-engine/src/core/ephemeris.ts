@@ -20,10 +20,12 @@ import { normalizeDegrees } from './constants.js';
 // astronomy-engine ships as CommonJS. Under Node's native ESM loader (tsx,
 // `node --loader`) the real exports land on `.default`; under bundler-style
 // loaders (vitest/esbuild, Next) they are hoisted onto the namespace. Pick
-// whichever actually carries the API so both paths work.
+// whichever actually carries the API so both paths work. The `.default` lookup
+// goes through an `any` alias so webpack's static ESM analysis doesn't flag it.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const AstronomyAny = AstronomyImport as any;
 const Astronomy = (
-  (AstronomyImport as unknown as { default?: typeof AstronomyImport }).default
-  ?? AstronomyImport
+  (AstronomyAny.default && AstronomyAny.default.Body ? AstronomyAny.default : AstronomyImport)
 ) as typeof AstronomyImport;
 import { ayanamsaPolynomial } from './ayanamsa.js';
 import type { AyanamsaSystem, NodeType, PlanetId } from './types.js';
